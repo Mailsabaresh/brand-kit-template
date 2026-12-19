@@ -11,7 +11,7 @@
 
 const config = {
   // ── Identity ───────────────────────────────────────────────────────────────
-  name: 'Your Brand', // shown in the nav, footer, titles and generated wordmark
+  name: 'Vaibhav Global', // shown in the nav, footer, titles and generated wordmark
   kitName: 'Your Brand Kit',
   siteUrl: 'https://brand-kit-template.preview.hackernoon.com', // your site's URL: used for metadata, sitemap and robots.txt
   homepage: 'https://example.com', // your main website
