@@ -31,7 +31,7 @@ const config = {
   // ── Core colours ───────────────────────────────────────────────────────────
   // `accent` is the site's signature colour (links, focus rings, highlights).
   colors: {
-    accent: '#FFD400', // Signal Yellow
+    accent: '#F2992A', // Signal Yellow
     accentInk: '#000000', // text that sits on the accent
     bg: '#0B0B0C', // page background
     charcoal: '#2B2B2E',
