@@ -1,11 +1,13 @@
 import { scale } from './shades.js';
+import config from '../../brand.config.js';
 
 // Colour palettes. Each palette is ONE colour and its shades (50 lightest …
 // 900 darkest), generated from `base`. Change `base` and every shade follows.
 // Each palette becomes a sub-section of /color; the base shade is marked with a dot.
 // All values are PLACEHOLDERS — replace them with your own.
 
-const PALETTES = [
+// If brand.config.js defines `palettes`, those are used instead of the placeholders below.
+const PLACEHOLDER_PALETTES = [
   {
     id: 'yellow',
     name: 'Signal Yellow',
@@ -26,6 +28,8 @@ const PALETTES = [
     tagline: 'Neutrals for text, borders and backgrounds.',
   },
 ];
+
+const PALETTES = config.palettes || PLACEHOLDER_PALETTES;
 
 export const palettes = PALETTES.map((p) => ({
   ...p,

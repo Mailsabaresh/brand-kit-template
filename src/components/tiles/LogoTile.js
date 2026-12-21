@@ -10,7 +10,9 @@ import s from './tiles.module.css';
 const BGS = [
   // First option = the shared dark tile surface, like every other tile
   { id: 'dark', theme: 'logo', mono: true, label: 'On dark', swatch: 'var(--tile-mono-bg)', tone: 'primary' },
-  { id: 'accent', theme: 'accent', label: 'On accent', swatch: 'var(--brand-accent)', tone: 'secondary' },
+  brand.logo.vector
+    ? { id: 'navy', theme: 'logo', label: 'On navy', swatch: brand.logo.colors.secondary, tone: 'primary' }
+    : { id: 'accent', theme: 'accent', label: 'On accent', swatch: 'var(--brand-accent)', tone: 'secondary' },
 ];
 
 export default function LogoTile({ area }) {

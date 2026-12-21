@@ -189,7 +189,7 @@ export function LogoUsage() {
           <figcaption><span className={s.no} aria-hidden="true">✕</span> Avoid dark colours on dark colours.</figcaption>
         </figure>
         <figure className={`${s.colorCase} ${s.colorWide}`}>
-          <div className={s.colorStage} style={{ background: `linear-gradient(90deg, ${ramp[0]}, ${ramp[ramp.length - 1]})` }}>
+          <div className={s.colorStage} style={{ background: `linear-gradient(90deg, ${ramp[2]}, ${ramp[5]})` }}>
             <Logo variant="horizontal" tone="secondary" title="Logo on a saturated gradient" className={s.colorLogoWide} />
           </div>
           <figcaption><span className={s.yes} aria-hidden="true">✓</span> Saturated backgrounds are fine, as long as the logo stays easy to read.</figcaption>
@@ -199,25 +199,16 @@ export function LogoUsage() {
   );
 }
 
-/* The story — PLACEHOLDER copy */
+/* The story: write it in brand.config.js (`content.logoStory`, one HTML string per paragraph) */
+const DEFAULT_STORY = ['Tell the story of your logo here: who designed it, when, and what problem it solved.'];
 export function LogoStory() {
   return (
     <div className={s.history}>
       <div className={s.historyBody}>
         <div className={s.historyText}>
-          <p>
-            Placeholder: tell the story of your logo here. Who designed it, when, and what problem it solved.
-          </p>
-          <p>
-            Explain the idea behind the shape. This one is a sparkle inside a rounded badge, drawn on an{' '}
-            {brand.logo.mark.length}×{brand.logo.mark.length} pixel grid, because the brand is about small moments of
-            delight.
-          </p>
-          <p>
-            Mention the key colour,{' '}
-            <button type="button" className={s.hexChip} onClick={() => copyText(LOGO_COLORS.primary)}>{LOGO_COLORS.primary}</button>, and
-            why it was chosen.
-          </p>
+          {(brand.content?.logoStory || DEFAULT_STORY).map((html, i) => (
+            <p key={i} dangerouslySetInnerHTML={{ __html: html }} />
+          ))}
         </div>
         <div className={s.historyImg}>
           <Logo variant="mark" tone="primary" title={`The ${brand.name} logo`} />
@@ -226,8 +217,8 @@ export function LogoStory() {
       <dl className={s.facts}>
         <div><dt>Designer</dt><dd>{brand.logo.designer}</dd></div>
         <div><dt>Year</dt><dd>{brand.logo.year}</dd></div>
-        <div><dt>Key colour</dt><dd>{LOGO_COLORS.primary}</dd></div>
-        <div><dt>Grid</dt><dd>{brand.logo.mark.length} × {Math.max(...brand.logo.mark.map((r) => r.length))} pixels</dd></div>
+        <div><dt>Key colour</dt><dd>{LOGO_COLORS.secondary}</dd></div>
+        <div><dt>Format</dt><dd>Vector (SVG)</dd></div>
       </dl>
     </div>
   );

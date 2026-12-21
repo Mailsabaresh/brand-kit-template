@@ -9,11 +9,14 @@ import Icon from '../ui/Icon';
 import Logo from '../ui/Logo';
 import s from './Overview.module.css';
 
+const C = brand.content?.overview || {};
+
 // PLACEHOLDER copy for the Overview section. Replace the constants below.
 
 /* ---------- Introduction: grow the blob ---------- */
 const MAX = 8;
-const QUOTE = 'make this thing a bigger green blob in the cloud';
+const QUOTE = C.quote || 'make this thing a bigger green blob in the cloud';
+const CITE = C.cite || { pre: 'in the ever-wise words of our founder and CEO, Sir', name: 'David Smooke', href: 'https://hackernoon.com/u/David' };
 
 export function Introduction() {
   const [n, setN] = useState(0);
@@ -23,11 +26,11 @@ export function Introduction() {
   return (
     <div className={s.intro}>
       <figure className={s.cloud}>
-        <p className={s.hey}>Hey there 👋</p>
+        <p className={s.hey}>{C.hey || 'Hey there 👋'}</p>
         <blockquote className={s.quote}>“{QUOTE}”</blockquote>
         <figcaption className={s.cite}>
-          — in the ever-wise words of our founder and CEO, Sir{' '}
-          <a href="https://hackernoon.com/u/David" target="_blank" rel="noreferrer">David Smooke</a>
+          — {CITE.pre}{' '}
+          {CITE.href ? <a href={CITE.href} target="_blank" rel="noreferrer">{CITE.name}</a> : CITE.name}
         </figcaption>
         <div className={s.sky} aria-hidden="true">
           <span className={s.blob} style={{ '--scale': 0.55 + n * 0.16 }} data-done={done || undefined} />
@@ -37,7 +40,7 @@ export function Introduction() {
             {done ? '✨ Big enough. Now go make something. (reset)' : n === 0 ? 'Make it bigger' : `Bigger! (${n}/${MAX})`}
           </button>
           <span className={s.equation}>
-            Consistent brand = recognisable brand = a brand people trust.
+            {C.equation || 'Consistent brand = recognisable brand = a brand people trust.'}
           </span>
         </div>
       </figure>
@@ -50,17 +53,17 @@ export function Introduction() {
 
 /* ---------- Mission ---------- */
 // PLACEHOLDER: replace with your own values, reasons and goals.
-const VERBS = [
+const VERBS = C.verbs || [
   { v: 'Clear', t: 'We say what we mean, in plain words.' },
   { v: 'Consistent', t: 'We look and sound the same everywhere people meet us.' },
   { v: 'Human', t: 'We’re friendly, helpful and easy to talk to.' },
 ];
-const BECAUSE = [
+const BECAUSE = C.because || [
   'People trust what they recognise.',
   'Consistency makes everything easier to find and use.',
   'A strong brand lets the work speak for itself.',
 ];
-const HOPES = [
+const HOPES = C.hopes || [
   { k: 'Align', t: 'One place for everyone to find the brand basics.' },
   { k: 'Save time', t: 'The right logo, colour or font in a few clicks.' },
   { k: 'Unify', t: 'Everything we make looks and sounds like us.' },
@@ -114,7 +117,7 @@ export function Mission() {
 
 /* ---------- Contents: the rest of the guide ---------- */
 // One-line blurbs per section. Sections without a blurb are still listed.
-const BLURBS = {
+const BLURBS = C.blurbs || {
   logo: 'The mark, the wordmark and the rules.',
   color: 'Core colours and every palette.',
   typography: 'Our typefaces and when to use each.',
@@ -146,7 +149,7 @@ export function Contents() {
 
 /* ---------- Media & press ---------- */
 // Each topic opens on click with a short answer. `html` is trusted, hand-written copy.
-const HELP = [
+const HELP = C.help || [
   {
     label: 'Using our logo in an article',
     html: `<p>Go ahead. Use the files on the <a href="/downloads">Downloads</a> page as they are, and follow the <a href="/logo#misuse">logo rules</a>.</p>`,

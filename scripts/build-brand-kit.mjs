@@ -5,7 +5,7 @@
 import { mkdirSync, writeFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import config from '../brand.config.js';
-import { MARK, HORIZONTAL, WORDMARK, LOGO_COLORS } from '../src/data/logo.js';
+import { MARK, HORIZONTAL, WORDMARK, LOGO_COLORS, shapeMarkup } from '../src/data/logo.js';
 import { paletteCss, paletteJson } from '../src/data/colors.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -15,8 +15,8 @@ const KIT = `${config.kitName}`;
 /* ---------- SVGs ---------- */
 const SHAPES = { mark: MARK, horizontal: HORIZONTAL, wordmark: WORDMARK };
 const svg = (shape, ink, face) => {
-  const r = (list) => list.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${shape.w} ${shape.h}" width="${shape.w * 2}" height="${shape.h * 2}" shape-rendering="crispEdges"><g fill="${face}">${r(shape.face)}</g><g fill="${ink}">${r(shape.ink)}</g></svg>\n`;
+  const crisp = shape.layers ? '' : ' shape-rendering="crispEdges"';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${shape.w} ${shape.h}" width="${shape.w * 2}" height="${shape.h * 2}"${crisp}>${shapeMarkup(shape, ink, face)}</svg>\n`;
 };
 
 const files = [];

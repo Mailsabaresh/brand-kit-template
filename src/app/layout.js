@@ -3,11 +3,12 @@ import AppShell from '@/components/shell/AppShell';
 import brand, { themeCss } from '@/data/brand';
 import './globals.css';
 
-// One self-hosted typeface for the whole site: Inter (a variable font, 100–900).
+// One self-hosted typeface for the whole site: Montserrat (a variable font, 100–900, SIL OFL).
+// The CSS variable keeps its original name (--ff-inter) so no other file needs to change.
 // To use your own: drop a .woff2 into src/fonts, point `src` at it, and update
 // `fonts` in brand.config.js so the Typography page describes it.
 const inter = localFont({
-  src: '../fonts/inter-latin-wght-normal.woff2',
+  src: '../fonts/montserrat-latin-wght-normal.woff2',
   weight: '100 900',
   variable: '--ff-inter',
   display: 'swap',

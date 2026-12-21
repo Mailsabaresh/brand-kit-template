@@ -96,14 +96,44 @@ function buildHorizontal(mark, word) {
   };
 }
 
-export const MARK = buildMark(config.logo.mark);
-export const WORDMARK = buildWordmark(config.name);
-export const HORIZONTAL = buildHorizontal(MARK, WORDMARK);
+// Vector logos: if `logo.vector` is set in brand.config.js, the logo is drawn from real SVG
+// paths (grouped into colour roles) instead of the pixel grid.
+// Roles: ink = main mark colour, text = lettering, accent = orange swoosh, grey = grey swoosh.
+const V = config.logo.vector;
+const fromVector = (v) => ({ w: v.w, h: v.h, layers: v.layers, ink: [], face: [] });
 
+export const MARK = V ? fromVector(V.mark) : buildMark(config.logo.mark);
+export const WORDMARK = V ? fromVector(V.wordmark) : buildWordmark(config.name);
+export const HORIZONTAL = V ? fromVector(V.horizontal) : buildHorizontal(MARK, WORDMARK);
+
+const C = config.logo.colors;
 export const LOGO_COLORS = {
-  primary: config.logo.colors.primary,
-  secondary: config.logo.colors.secondary,
-  face: config.logo.colors.face,
+  primary: C.primary,
+  secondary: C.secondary,
+  face: C.face,
+  text: C.text || C.secondary,
+  accent: C.accent || C.primary,
+  grey: C.grey || C.secondary,
 };
 
+/** Colours for each vector role, given the main ink (the lettering follows the ink, except on light backgrounds). */
+export const roleColors = (ink) => ({
+  ink,
+  text: ink === LOGO_COLORS.secondary ? LOGO_COLORS.text : ink,
+  accent: LOGO_COLORS.accent,
+  grey: LOGO_COLORS.grey,
+});
+
+/** SVG markup (a string) for a logo shape in the given colours. Works for pixel and vector shapes. */
+export function shapeMarkup(shape, ink, face, dx = 0, dy = 0) {
+  if (shape.layers) {
+    const c = roleColors(ink);
+    const t = dx || dy ? ` transform="translate(${dx} ${dy})"` : '';
+    return `<g${t}>${shape.layers.map((l) => `<path fill="${c[l.role] || ink}" d="${l.d}"/>`).join('')}</g>`;
+  }
+  const r = (list) => list.map(([x, y, w, h]) => `<rect x="${x + dx}" y="${y + dy}" width="${w}" height="${h}"/>`).join('');
+  return `<g fill="${face}">${r(shape.face)}</g><g fill="${ink}">${r(shape.ink)}</g>`;
+}
+
+export const IS_VECTOR = Boolean(V);
 export const LOGO_BACKGROUNDS = config.logo.backgrounds;

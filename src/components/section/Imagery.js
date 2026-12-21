@@ -9,9 +9,11 @@ import Icon from '../ui/Icon';
 import s from './Imagery.module.css';
 import sc from './Showcases.module.css';
 
+const C = brand.content?.imagery || {};
+
 /* ---------- Best practices ---------- */
 // PLACEHOLDER policy line — replace with your own.
-const POLICY = 'Show Real Things, Made By Real People.';
+const POLICY = C.policy || 'Show Real Things, Made By Real People.';
 
 export function ImageryPolicy() {
   return (
@@ -23,8 +25,7 @@ export function ImageryPolicy() {
         ))}
       </blockquote>
       <figcaption className={s.policyNote}>
-        Prefer real photos and original illustration over stock. Credit every creator, and avoid anything that could be
-        hurtful to part of our audience.
+        {C.note || 'Prefer real photos and original illustration over stock. Credit every creator, and avoid anything that could be hurtful to part of our audience.'}
       </figcaption>
     </figure>
   );
@@ -37,12 +38,14 @@ const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => 
 const core = [palettes[0].base];
 const ramp = (palettes[1] || palettes[0]).colors.map((c) => c.hex);
 
-const TREATMENTS = [
+const ALL_TREATMENTS = [
   { id: 'original', label: 'Original' },
   { id: 'pixel', label: 'Pixelate' },
   { id: 'dither', label: 'Dither' },
   { id: 'duotone', label: 'Duotone' },
 ];
+
+const TREATMENTS = C.treatments ? ALL_TREATMENTS.filter((t) => t.id === 'original' || C.treatments.includes(t.id)) : ALL_TREATMENTS;
 
 // A generated sample so the lab works before anyone drops an image in
 function drawSample(ctx, W, H) {
@@ -99,7 +102,7 @@ export function Treatments() {
   const srcRef = useRef(null);
   const outRef = useRef(null);
   const fileRef = useRef(null);
-  const [mode, setMode] = useState('dither');
+  const [mode, setMode] = useState(TREATMENTS.some((t) => t.id === 'duotone') && C.treatments ? 'duotone' : 'dither');
   const [drag, setDrag] = useState(false);
   const [ready, setReady] = useState(0);
 
@@ -170,13 +173,13 @@ export function Treatments() {
 }
 
 /* ---------- Do's and don'ts ---------- */
-const DOS = [
+const DOS = C.dos || [
   'Use real people and real work whenever you can.',
   'Credit the photographer or illustrator, every time.',
   'Leave space for the logo in a corner.',
   'Use the palette colours for overlays and backgrounds.',
 ];
-const DONTS = [
+const DONTS = C.donts || [
   'Generic stock photos of handshakes and lightbulbs.',
   'Images you don’t have the rights to use.',
   'Filters that change skin tones.',

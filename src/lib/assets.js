@@ -1,4 +1,4 @@
-import { MARK, HORIZONTAL, WORDMARK, LOGO_COLORS } from '@/data/logo';
+import { MARK, HORIZONTAL, WORDMARK, LOGO_COLORS, shapeMarkup } from '@/data/logo';
 import { toast } from './toast';
 import config from '../../brand.config.js';
 
@@ -12,10 +12,10 @@ export function logoSvg({ variant = 'mark', ink = LOGO_COLORS.primary, face = LO
   const p = Math.round(Math.max(s.w, s.h) * pad);
   const W = s.w + p * 2;
   const H = s.h + p * 2;
-  const rects = (list) => list.map(([x, y, w, h]) => `<rect x="${x + p}" y="${y + p}" width="${w}" height="${h}"/>`).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W * 2}" height="${H * 2}" shape-rendering="crispEdges">${
+  const crisp = s.layers ? '' : ' shape-rendering="crispEdges"';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W * 2}" height="${H * 2}"${crisp}>${
     bg ? `<rect width="${W}" height="${H}" fill="${bg}"/>` : ''
-  }<g fill="${face}">${rects(s.face)}</g><g fill="${ink}">${rects(s.ink)}</g></svg>`;
+  }${shapeMarkup(s, ink, face, p, p)}</svg>`;
 }
 
 export function downloadLogoSvg(opts = {}, name = `${slug}-${opts.variant || 'mark'}.svg`) {

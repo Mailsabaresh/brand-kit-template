@@ -27,7 +27,7 @@ function Picture() {
 export default function ImageryTile({ area }) {
   return (
     <Tile slug="imagery" title="Imagery" area={area} className={s.imagery}>
-      <div className={s.sheet} role="img" aria-label="Placeholder image frames">
+      <div className={s.sheet} role="img" aria-label="Image frames">
         {FRAMES.map((f) => (
           <div key={f.label} className={s.frame} style={{ gridArea: f.area }} data-accent={f.accent || undefined}>
             <Picture />

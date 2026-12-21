@@ -16,7 +16,7 @@ import { palettes } from './colors';
 
 const N = brand.name;
 
-export const allSections = [
+const DEFAULT_SECTIONS = [
   {
     slug: 'overview',
     label: 'Overview',
@@ -179,6 +179,14 @@ export const allSections = [
     ],
   },
 ];
+
+// Copy from brand.config.js (`content.sections`) overrides the defaults above, per section and per child.
+const OVERRIDES = brand.content?.sections || {};
+export const allSections = DEFAULT_SECTIONS.map((sec) => {
+  const o = OVERRIDES[sec.slug] || {};
+  const { children: childOverrides = {}, ...own } = o;
+  return { ...sec, ...own, children: sec.children.map((c) => ({ ...c, ...(childOverrides[c.id] || {}) })) };
+});
 
 // Home's colour theme (nav icon, "Back to The Board" cards). Sections set theirs above.
 export const HOME_THEME = 'home';

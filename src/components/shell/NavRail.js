@@ -88,7 +88,11 @@ export default function NavRail({ mode, setMode }) {
               <Logo variant="mark" tone="primary" title="" />
             </span>
             <span className={styles.wordmark}>
-              <Logo variant="wordmark" tone="primary" title="" className={styles.wordmarkSvg} />
+              {brand.logo.vector ? (
+                <span style={{ font: '800 15px/1 var(--font-inter, Inter), system-ui, sans-serif', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{brand.name}</span>
+              ) : (
+                <Logo variant="wordmark" tone="primary" title="" className={styles.wordmarkSvg} />
+              )}
               {/* "brand" tag, unless the name already ends with it */}
               {!/brand$/i.test(brand.name) && <span className={styles.brandTag}>brand</span>}
             </span>
