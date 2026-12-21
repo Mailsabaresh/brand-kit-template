@@ -20,7 +20,7 @@ const config = {
     'The VGL Group brand kit: logos, colours, typography, imagery and downloads for Vaibhav Global Limited and its brands, Shop LC, TJC, Ideal World and Mindful Souls. Delivering Joy.',
   version: 'v1.0',
   handle: '@vglgroup', // your social handle (X and LinkedIn)
-  contactEmail: 'sabaresh@vglgroup.com',
+  contactEmail: 'deepti.aeron@vglgroup.com',
   // Lines the homepage typewriter cycles through
   taglines: [
     'delivering joy',
