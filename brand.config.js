@@ -353,7 +353,7 @@ const config = {
               'Use the white logo on dark backgrounds and the navy logo on light ones.',
               'The orange and grey swooshes never change colour.',
               'On colour backgrounds, avoid bright-on-bright and dark-on-dark pairings.',
-              'Not sure? Ask us at <a href="mailto:sabaresh@vglgroup.com">sabaresh@vglgroup.com</a>.',
+              'Not sure? Ask us at <a href="mailto:deepti.aeron@vglgroup.com">deepti.aeron@vglgroup.com</a>.',
             ],
           },
           misuse: { intro: 'Use the logo exactly as drawn. Do not crop, fade, recolour, stretch, add effects to or rotate any part of it.' },
